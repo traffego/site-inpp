@@ -20,7 +20,7 @@ try {
 } catch (Throwable $e) {}
 
 $cnpj = $org['cnpj'] ?? '27.282.557/0001-19';
-$telefone = $org['telefone'] ?? '(81) 98328-8465';
+$org_telefone = trim((string)($org['telefone'] ?? ''));
 $email = (!empty($org['e_mail'])) ? $org['e_mail'] : (defined('CONTACT_EMAIL') ? CONTACT_EMAIL : 'contato@inpp.org');
 
 $endereco_completo = 'Av. Ayrton Senna, nº 3.000 – sala 321 bloco 1 – Barra da Tijuca, Rio de Janeiro - RJ, CEP 22.775-904';
@@ -33,7 +33,7 @@ if (!empty($org['endereco'])) {
     if (!empty($org['cep'])) $endereco_completo .= ', CEP ' . $org['cep'];
 }
 
-$tel_num = preg_replace('/\D/', '', $telefone);
+$org_tel_num = $org_telefone !== '' ? preg_replace('/\D/', '', $org_telefone) : '';
 
 // Processar formulário
 $erros = [];
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('success', 'Mensagem enviada com sucesso! Retornaremos o seu contato em breve.');
             redirect('/contato');
         } else {
-            flash('error', 'Erro ao enviar mensagem. Tente novamente ou contate-nos diretamente pelo telefone institucional.');
+            flash('error', 'Erro ao enviar mensagem. Tente novamente ou contate-nos diretamente pelo e-mail institucional.');
         }
     }
 
@@ -97,7 +97,7 @@ ob_start();
             </div>
             <div class="qs-fact-item">
                 <span class="qs-fact-label">Canais Oficiais</span>
-                <strong class="qs-fact-val">Formulário, E-mail &amp; Tel</strong>
+                <strong class="qs-fact-val"><?= $org_telefone !== '' ? 'Formulário, E-mail &amp; Tel' : 'Formulário &amp; E-mail' ?></strong>
                 <span class="qs-fact-desc">Comunicação formal e rastreável</span>
             </div>
             <div class="qs-fact-item">
@@ -264,15 +264,17 @@ ob_start();
                             </div>
                         </li>
 
+                        <?php if ($org_telefone !== ''): ?>
                         <li class="ct-detail-item">
                             <div class="ct-detail-icon">
                                 <i class="ph-duotone ph-phone"></i>
                             </div>
                             <div class="ct-detail-content">
                                 <strong>Telefone de Atendimento</strong>
-                                <a href="tel:<?= e($tel_num) ?>"><?= e($telefone) ?></a>
+                                <a href="tel:<?= e($org_tel_num) ?>"><?= e($org_telefone) ?></a>
                             </div>
                         </li>
+                        <?php endif; ?>
 
                         <li class="ct-detail-item">
                             <div class="ct-detail-icon">

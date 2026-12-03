@@ -10,7 +10,7 @@ try {
 } catch (Throwable $e) {}
 
 $cnpj = $footer_org['cnpj'] ?? '27.282.557/0001-19';
-$telefone = $footer_org['telefone'] ?? '(81) 98328-8465';
+$telefone = trim((string)($footer_org['telefone'] ?? ''));
 $email = (!empty($footer_org['e_mail'])) ? $footer_org['e_mail'] : (defined('CONTACT_EMAIL') ? CONTACT_EMAIL : 'contato@inpp.org');
 
 $endereco_completo = 'Av. Ayrton Senna, nº 3.000 – sala 321 bloco 1 – Barra da Tijuca, Rio de Janeiro - RJ, CEP 22.775-904';
@@ -23,7 +23,7 @@ if (!empty($footer_org['endereco'])) {
     if (!empty($footer_org['cep'])) $endereco_completo .= ', CEP ' . $footer_org['cep'];
 }
 
-$tel_num = preg_replace('/\D/', '', $telefone);
+$tel_num = $telefone !== '' ? preg_replace('/\D/', '', $telefone) : '';
 ?>
 <footer class="site-footer">
     <div class="container">
@@ -112,7 +112,9 @@ $tel_num = preg_replace('/\D/', '', $telefone);
                 <div class="footer-contact-info">
                     <p><strong>CNPJ:</strong> <?= e($cnpj) ?></p>
                     <p><strong>Endereço:</strong> <?= e($endereco_completo) ?></p>
+                    <?php if ($telefone !== ''): ?>
                     <p><strong>Telefone:</strong> <a href="tel:<?= e($tel_num) ?>"><?= e($telefone) ?></a></p>
+                    <?php endif; ?>
                     <p><strong>E-mail:</strong> <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p>
                 </div>
             </div>
