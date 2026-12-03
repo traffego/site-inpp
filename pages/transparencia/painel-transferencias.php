@@ -206,7 +206,13 @@ ob_start();
                 <h3 class="fin-doc-title"><?= e($arq['titulo']) ?></h3>
 
                 <p class="fin-doc-desc">
-                    <?= $arq['eh_imagem'] ? 'Registro visual oficial emitido pelo sistema de transferências do Governo Federal, comprovando os repasses da respectiva competência.' : 'Planilha analítica contendo detalhamento das transferências legais e discricionárias recebidas, datas de crédito e identificação de ordens bancárias.' ?>
+                    <?php if ($arq['eh_imagem']): ?>
+                        Registro visual oficial emitido pelo sistema de transferências do Governo Federal, comprovando os repasses da respectiva competência.
+                    <?php elseif ($arq['eh_excel']): ?>
+                        Planilha analítica contendo detalhamento das transferências legais e discricionárias recebidas, datas de crédito e identificação de ordens bancárias.
+                    <?php else: ?>
+                        Demonstrativo oficial em PDF emitido pelo Painel Parceriasgov referente às transferências discricionárias e legais do INPP.
+                    <?php endif; ?>
                 </p>
 
                 <div class="fin-doc-footer">
@@ -217,9 +223,13 @@ ob_start();
                     <a href="<?= e($arq['path']) ?>" class="btn btn-outline btn-sm glightbox" data-gallery="painel-transferencias" data-title="<?= e($arq['titulo']) ?>">
                         Visualizar <i class="ph ph-arrow-square-out"></i>
                     </a>
-                    <?php else: ?>
+                    <?php elseif ($arq['eh_excel']): ?>
                     <a href="<?= e($arq['path']) ?>" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
                         Baixar Planilha <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <?php else: ?>
+                    <a href="<?= e($arq['path']) ?>" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+                        Abrir Documento (PDF) <i class="ph ph-arrow-right"></i>
                     </a>
                     <?php endif; ?>
                 </div>

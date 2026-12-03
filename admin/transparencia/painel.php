@@ -48,17 +48,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $data_doc = !empty($_POST['data_documento']) ? $_POST['data_documento'] : date('Y-m-d');
         $prefixo = date('Y_m_d', strtotime($data_doc)) . '_';
 
-        $up = upload_file($_FILES['arquivo'], $pasta, ['jpg', 'jpeg', 'png', 'xlsx', 'xls', 'pdf'], $prefixo);
+        $up = upload_file($_FILES['arquivo'], $pasta, ['jpg', 'jpeg', 'png', 'xlsx', 'xls', 'pdf']);
         if (!$up['success']) { 
             flash('error', 'Erro no upload: ' . $up['error']); 
         } else {
+            $nome_final = $up['filename'];
+            if (@rename($pasta . $up['filename'], $pasta . $prefixo . $up['filename'])) {
+                $nome_final = $prefixo . $up['filename'];
+            }
             if (!$titulo) {
                 $titulo = pathinfo($_FILES['arquivo']['name'], PATHINFO_FILENAME);
             }
             db_insert('tab_transparencia_arquivos', [
                 'tipo'           => $tipo,
                 'titulo'         => $titulo,
-                'arquivo'        => $up['filename'],
+                'arquivo'        => $nome_final,
                 'data_documento' => $data_doc,
                 'habilitado'     => 1,
             ]);
